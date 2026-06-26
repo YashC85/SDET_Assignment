@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="20" passed="20" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-06-26T11:21:54 IST" name="SDET Assignment Suite" finished-at="2026-06-26T11:22:33 IST" duration-ms="39342">
+    <groups>
+      <group name="cucumber">
+        <method signature="AbstractTestNGCucumberTests.runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" name="runScenario" class="io.cucumber.testng.AbstractTestNGCucumberTests"/>
+      </group> <!-- cucumber -->
+    </groups>
+    <test started-at="2026-06-26T11:21:54 IST" name="API Automation Tests" finished-at="2026-06-26T11:22:09 IST" duration-ms="15140">
+      <class name="com.sdet.api.tests.PostsApiTest">
+        <test-method is-config="true" signature="setupBaseUri()[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:21:54 IST" name="setupBaseUri" finished-at="2026-06-26T11:21:54 IST" duration-ms="778" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupBaseUri -->
+        <test-method signature="createPost_dataDriven_returns201(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:21:54 IST" name="createPost_dataDriven_returns201" description="POST /posts → 201, echoes back userId/title/body from CSV payload" data-provider="postData" finished-at="2026-06-26T11:21:59 IST" duration-ms="4532" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[1]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Automated Test Title One]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Automated test body content one]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createPost_dataDriven_returns201 -->
+        <test-method signature="createPost_dataDriven_returns201(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:21:59 IST" name="createPost_dataDriven_returns201" description="POST /posts → 201, echoes back userId/title/body from CSV payload" data-provider="postData" finished-at="2026-06-26T11:22:01 IST" duration-ms="1973" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[2]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Automated Test Title Two]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Automated test body content two]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createPost_dataDriven_returns201 -->
+        <test-method signature="createPost_dataDriven_returns201(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:22:01 IST" name="createPost_dataDriven_returns201" description="POST /posts → 201, echoes back userId/title/body from CSV payload" data-provider="postData" finished-at="2026-06-26T11:22:02 IST" duration-ms="895" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[3]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Automated Test Title Three]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Automated test body content three]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createPost_dataDriven_returns201 -->
+        <test-method signature="createPost_dataDriven_returns201(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:22:02 IST" name="createPost_dataDriven_returns201" description="POST /posts → 201, echoes back userId/title/body from CSV payload" data-provider="postData" finished-at="2026-06-26T11:22:03 IST" duration-ms="1564" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[5]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Edge Case High UserId]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[Body for boundary userId value]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createPost_dataDriven_returns201 -->
+        <test-method signature="deletePost_returns200()[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:22:03 IST" name="deletePost_returns200" description="DELETE /posts/1 → 200 (simulated deletion confirmed)" finished-at="2026-06-26T11:22:04 IST" duration-ms="936" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deletePost_returns200 -->
+        <test-method signature="getAllPosts_returns200_withFullListAndHeaders()[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:22:04 IST" name="getAllPosts_returns200_withFullListAndHeaders" description="GET /posts → 200, 100 items, JSON content-type, response within 3 s" finished-at="2026-06-26T11:22:06 IST" duration-ms="1292" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- getAllPosts_returns200_withFullListAndHeaders -->
+        <test-method signature="getSinglePost_returns200_andInvalidIdReturns404()[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:22:06 IST" name="getSinglePost_returns200_andInvalidIdReturns404" description="GET /posts/1 → 200, correct fields and valid JSON schema; GET /posts/99999 → 404" finished-at="2026-06-26T11:22:08 IST" duration-ms="2183" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- getSinglePost_returns200_andInvalidIdReturns404 -->
+        <test-method signature="updatePost_withPut_returns200AndUpdatedFields()[pri:0, instance:com.sdet.api.tests.PostsApiTest@e4487af]" started-at="2026-06-26T11:22:08 IST" name="updatePost_withPut_returns200AndUpdatedFields" description="PUT /posts/1 → 200, fully replaces title and body, echoes correct id" finished-at="2026-06-26T11:22:09 IST" duration-ms="883" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- updatePost_withPut_returns200AndUpdatedFields -->
+      </class> <!-- com.sdet.api.tests.PostsApiTest -->
+    </test> <!-- API Automation Tests -->
+    <test started-at="2026-06-26T11:21:54 IST" name="Web UI and API Automation Tests (Cucumber)" finished-at="2026-06-26T11:22:33 IST" duration-ms="39342">
+      <class name="com.sdet.runners.WebUiTestRunner">
+        <test-method is-config="true" signature="setUpClass(org.testng.ITestContext)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:21:54 IST" name="setUpClass" finished-at="2026-06-26T11:21:55 IST" duration-ms="899" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@3f6b0be5]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpClass -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:21:55 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:00 IST" duration-ms="5592" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["GET single post returns correct fields and 404 for unknown id"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:21:55 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:21:58 IST" duration-ms="3468" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["GET all posts returns 200 with full list and correct headers"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:21:58 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:21:59 IST" duration-ms="983" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["POST creates a new post for each row in the examples table"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:21:59 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:01 IST" duration-ms="1964" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["POST creates a new post for each row in the examples table"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:00 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:01 IST" duration-ms="1241" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["POST creates a new post for each row in the examples table"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:01 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:03 IST" duration-ms="2293" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["PUT fully replaces a post and returns updated fields"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:01 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:03 IST" duration-ms="1248" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["DELETE a post returns 200"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Posts API - CRUD operations via Rest Assured"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:03 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:09 IST" duration-ms="6034" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Home page loads with correct title, banner and code sample"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["JSONPlaceholder website navigation and content verification"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:03 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:09 IST" duration-ms="5999" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Navigation bar contains expected link "Guide""]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["JSONPlaceholder website navigation and content verification"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:09 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:19 IST" duration-ms="9939" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Navigation bar contains expected link "Blog""]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["JSONPlaceholder website navigation and content verification"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:09 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:17 IST" duration-ms="7837" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Navigation bar contains expected link "My JSON Server""]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["JSONPlaceholder website navigation and content verification"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:17 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-06-26T11:22:33 IST" duration-ms="15735" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Guide page documents all major HTTP methods with code examples"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["JSONPlaceholder website navigation and content verification"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:com.sdet.runners.WebUiTestRunner@3541cb24]" started-at="2026-06-26T11:22:33 IST" name="tearDownClass" finished-at="2026-06-26T11:22:33 IST" duration-ms="93" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownClass -->
+      </class> <!-- com.sdet.runners.WebUiTestRunner -->
+    </test> <!-- Web UI and API Automation Tests (Cucumber) -->
+  </suite> <!-- SDET Assignment Suite -->
+</testng-results>

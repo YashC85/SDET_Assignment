@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SDET Assignment Walkthrough Script</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #1a1a1a; background: #f4f6f9; }
+
+  .cover {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2e6da4 100%);
+    color: #fff; padding: 60px 80px; page-break-after: always;
+  }
+  .cover h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .cover .sub { font-size: 16px; opacity: .8; margin-bottom: 32px; }
+  .cover .meta { display: flex; gap: 40px; flex-wrap: wrap; }
+  .cover .meta-item { display: flex; flex-direction: column; }
+  .cover .meta-item span:first-child { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: .65; }
+  .cover .meta-item span:last-child  { font-size: 15px; font-weight: 600; margin-top: 4px; }
+
+  .toc { background: #fff; padding: 40px 80px; border-bottom: 3px solid #2e6da4; page-break-after: always; }
+  .toc h2 { font-size: 18px; color: #2e6da4; margin-bottom: 16px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { padding: 5px 0; font-size: 14px; }
+  .toc li a { color: #1e3a5f; text-decoration: none; }
+  .toc li a:hover { text-decoration: underline; }
+  .toc .toc-time { color: #999; font-size: 12px; margin-left: 6px; }
+
+  .page { background: #fff; padding: 40px 80px 60px; border-bottom: 1px solid #ddd; page-break-after: always; }
+
+  .section-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid #2e6da4; }
+  .section-num { background: #2e6da4; color: #fff; border-radius: 50%; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; flex-shrink: 0; }
+  .section-title h2 { font-size: 20px; color: #1e3a5f; font-weight: 700; }
+  .section-title .timing { font-size: 12px; color: #999; margin-top: 3px; }
+
+  .card { border-radius: 6px; padding: 14px 18px; margin-bottom: 12px; }
+  .card.screen { background: #eaf4ff; border-left: 4px solid #2e6da4; }
+  .card.say   { background: #f0faf0; border-left: 4px solid #2e9e5f; }
+  .card.tip   { background: #fff8e6; border-left: 4px solid #e6a817; }
+
+  .card-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+  .card.screen .card-label { color: #2e6da4; }
+  .card.say   .card-label { color: #2e9e5f; }
+  .card.tip   .card-label { color: #b07d0e; }
+
+  .card p, .card li { font-size: 13.5px; line-height: 1.65; }
+  .card ul, .card ol { padding-left: 20px; }
+  .card ul li, .card ol li { margin-bottom: 5px; }
+
+  code { background: #f0f0f0; border-radius: 3px; padding: 1px 5px; font-family: 'Consolas', monospace; font-size: 12.5px; color: #c7254e; }
+  pre  { background: #1e1e1e; color: #d4d4d4; border-radius: 6px; padding: 14px 16px; font-family: 'Consolas', monospace; font-size: 12px; line-height: 1.6; overflow-x: auto; margin: 10px 0; }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { padding: 5px 0 5px 28px; position: relative; font-size: 13.5px; }
+  .checklist li::before { content: "☐"; position: absolute; left: 0; color: #2e6da4; font-size: 16px; }
+
+  @media print {
+    body { background: #fff; }
+    .cover, .toc, .page { page-break-after: always; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>SDET Assignment — Walkthrough Script</h1>
+  <p class="sub">Personal notes for the screen recording — follow along section by section</p>
+  <div class="meta">
+    <div class="meta-item"><span>API</span><span>JSONPlaceholder</span></div>
+    <div class="meta-item"><span>Base URL</span><span>https://jsonplaceholder.typicode.com</span></div>
+    <div class="meta-item"><span>Duration</span><span>~30–35 min</span></div>
+    <div class="meta-item"><span>Sections</span><span>6</span></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s1">Project Structure Overview</a> <span class="toc-time">~3 min</span></li>
+    <li><a href="#s2">Java OOP Concepts</a> <span class="toc-time">~5 min</span></li>
+    <li><a href="#s3">Web UI Automation — Selenium + Cucumber</a> <span class="toc-time">~6 min</span></li>
+    <li><a href="#s4">API Automation — Rest Assured + Cucumber BDD</a> <span class="toc-time">~7 min</span></li>
+    <li><a href="#s5">Parallel Execution</a> <span class="toc-time">~5 min</span></li>
+    <li><a href="#s6">CI/CD — GitHub Actions</a> <span class="toc-time">~4 min</span></li>
+  </ol>
+</div>
+
+<!-- SECTION 1 -->
+<div class="page" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">
+      <h2>Project Structure Overview</h2>
+      <div class="timing">⏱ ~3 min | Show: project open in IDE</div>
+    </div>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Have the project already open in IntelliJ. Expand all top-level folders in the project sidebar so everything is visible at once.</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"Alright so let me start by giving a quick walkthrough of the project structure before we get into anything. I used <strong>JSONPlaceholder</strong> as the target — it's a free public REST API at <code>jsonplaceholder.typicode.com</code>, supports GET, POST, PUT, DELETE, so it covers everything we need for this assignment."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Walk through folders one by one</div>
+    <ul>
+      <li><strong>src/test/java/com/sdet/pages/</strong> — Page Object classes: <code>BasePage</code>, <code>HomePage</code>, <code>GuidePage</code></li>
+      <li><strong>src/test/java/com/sdet/stepdefs/</strong> — two step definition files, one for UI and one for API, plus a Hooks class</li>
+      <li><strong>src/test/java/com/sdet/runners/</strong> — the single TestNG + Cucumber runner</li>
+      <li><strong>src/test/java/com/sdet/api/tests/</strong> — <code>BaseApiTest</code> and <code>PostsApiTest</code> — the Rest Assured test classes</li>
+      <li><strong>src/test/java/com/sdet/utils/</strong> — <code>DriverFactory</code> which handles WebDriver lifecycle, and <code>CsvDataReader</code></li>
+      <li><strong>src/test/resources/features/</strong> — two Gherkin feature files, one for UI and one for the API</li>
+      <li><strong>src/test/resources/testdata/</strong> — a CSV file for data-driven tests and a JSON schema file for response validation</li>
+      <li><strong>.github/workflows/</strong> — GitHub Actions pipeline config</li>
+      <li><strong>pom.xml</strong> — all Maven dependancies: Selenium, TestNG, Cucumber, Rest Assured, WebDriverManager</li>
+      <li><strong>testng.xml</strong> — the test suite config, this is where we control which tests run and how</li>
+    </ul>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"The goal was to keep things clean and seperate — page objects for UI, Rest Assured for API, Cucumber BDD as the reporting layer for both, and all test data coming from external files. Let me go through each part now."</p>
+  </div>
+</div>
+
+<!-- SECTION 2 — OOP -->
+<div class="page" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">
+      <h2>Java OOP Concepts</h2>
+      <div class="timing">⏱ ~5 min | Show: BasePage → HomePage → DriverFactory → BaseApiTest → WebUiTestRunner</div>
+    </div>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"Before I get into the test execution I want to quickly walk through where the Java OOP principles show up in this project, because it's not just a test script — the whole thing is built on proper object oriented design."</p>
+  </div>
+
+  <!-- ABSTRACTION -->
+  <div class="card screen">
+    <div class="card-label">🖥 Show: BasePage.java and BaseApiTest.java</div>
+    <p>Open both files side by side or switch between them.</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Abstraction</div>
+    <p>"First one is <strong>Abstraction</strong>. Both <code>BasePage</code> and <code>BaseApiTest</code> are declared as <code>abstract</code> classes. They define the shared behaviour — <code>BasePage</code> has the WebDriverWait setup and helper methods like <code>waitVisible()</code> and <code>waitClickable()</code>; <code>BaseApiTest</code> has the <code>RequestSpecification</code> setup and the <code>givenJsonRequest()</code> method. Neither of these classes can be instantiated directly — you have to extend them. That forces a contract: every page object must go through <code>BasePage</code>, and every API test must go through <code>BaseApiTest</code>. The concrete details get filled in by the subclasses."</p>
+  </div>
+
+  <!-- INHERITANCE -->
+  <div class="card screen">
+    <div class="card-label">🖥 Show: HomePage.java — point at the class declaration line</div>
+    <p><code>public class HomePage extends BasePage</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Inheritance</div>
+    <p>"Next is <strong>Inheritance</strong> — this is used in multiple places. <code>HomePage</code> and <code>GuidePage</code> both extend <code>BasePage</code>, so they automaticaly get the wait utilities without me writing that code twice. Same thing on the API side — <code>PostsApiTest</code> extends <code>BaseApiTest</code> and inherits the <code>givenJsonRequest()</code> method and the thread-local spec setup. And then <code>WebUiTestRunner</code> extends <code>AbstractTestNGCucumberTests</code> from the Cucumber library — which is how Cucumber and TestNG get wired together. So inheritance is happening at three seperate layers in this project."</p>
+  </div>
+
+  <!-- ENCAPSULATION -->
+  <div class="card screen">
+    <div class="card-label">🖥 Show: HomePage.java — point at the private By locator fields</div>
+    <p>Scroll to the top of the class where <code>private final By navLinks</code> etc. are declared.</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Encapsulation</div>
+    <p>"<strong>Encapsulation</strong> is the core of the Page Object Model. All the CSS selectors — things like <code>navLinks</code>, <code>announcementBanner</code>, <code>codeBlock</code> — are declared as <code>private final</code> fields. Nobody outside the class knows or cares what the selector looks like. They just call a public method like <code>getNavLinkTexts()</code> and get back what they need. So if JSONPlaceholder changes their HTML tomorrow, I only have to update the locator in one place — not in every test."</p>
+    <p style="margin-top:8px">"Same thing in <code>DriverFactory</code> — the <code>ThreadLocal&lt;WebDriver&gt;</code> is a private static field. The only way to interact with it from outside is through <code>getDriver()</code> and <code>quitDriver()</code>. The thread management is completely hidden from the tests."</p>
+  </div>
+
+  <!-- POLYMORPHISM -->
+  <div class="card screen">
+    <div class="card-label">🖥 Show: DriverFactory.java — point at the ThreadLocal&lt;WebDriver&gt; declaration, then WebUiTestRunner.java — point at the overridden scenarios() method</div>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Polymorphism</div>
+    <p>"<strong>Polymorphism</strong> shows up in two ways. First, the <code>ThreadLocal</code> in <code>DriverFactory</code> is typed as <code>ThreadLocal&lt;WebDriver&gt;</code> — <code>WebDriver</code> is an interface, and we're storing a <code>ChromeDriver</code> instance in it. So we're programming to the interface, not the implementation. If tomorrow we want to swap in Firefox or Edge, we change one line in <code>DriverFactory</code> and nothing else in the project needs to change."</p>
+    <p style="margin-top:8px">"The second example is method overriding in <code>WebUiTestRunner</code>. The parent class <code>AbstractTestNGCucumberTests</code> has a <code>scenarios()</code> method. We override it here with <code>@DataProvider(parallel = true)</code> to change the behaviour at runtime — making scenarios execute in parallel instead of sequentially. That's runtime polymorphism through method overriding."</p>
+  </div>
+
+  <div class="card tip">
+    <div class="card-label">💡 Quick summary to say out loud if asked</div>
+    <p><strong>Abstraction</strong> — <code>BasePage</code> and <code>BaseApiTest</code> are abstract base classes.<br/>
+    <strong>Inheritance</strong> — page objects extend <code>BasePage</code>; test class extends <code>BaseApiTest</code>; runner extends <code>AbstractTestNGCucumberTests</code>.<br/>
+    <strong>Encapsulation</strong> — private locators in page objects; private <code>ThreadLocal</code> in <code>DriverFactory</code>.<br/>
+    <strong>Polymorphism</strong> — <code>WebDriver</code> interface storing <code>ChromeDriver</code>; <code>scenarios()</code> method override.</p>
+  </div>
+</div>
+
+<!-- SECTION 3 — WEB UI -->
+<div class="page" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">
+      <h2>Web UI Automation — Selenium + Cucumber</h2>
+      <div class="timing">⏱ ~6 min | Show: feature file → step defs → page objects → run</div>
+    </div>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/resources/features/website_navigation.feature</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"So this is the Gherkin feature file for the UI tests. I made sure to include all the main Cucumber constructs in here — let me point them out one by one:"</p>
+    <ul>
+      <li><strong>Background</strong> — this runs before every single scenario in the file. Here it just navigates to the JSONPlaceholder home page, so I don't have to repeat that step everywhere.</li>
+      <li><strong>Scenario</strong> — I have two concrete scenarios. One checks the home page loads correctly, and the other navigates to the Guide page and verifies it has the right content.</li>
+      <li><strong>Scenario Outline with Examples</strong> — this is the intresting one. Instead of writing a seperate scenario for every nav link, I have one outline with three rows in the Examples table — Guide, Blog, My JSON Server — and Cucumber runs it once per row automaticaly.</li>
+      <li><strong>Tags</strong> — things are tagged with <code>@web</code>, <code>@smoke</code> and <code>@regression</code> so you can target specific subsets without touching the feature file.</li>
+    </ul>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/stepdefs/WebsiteNavigationSteps.java</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"The step definitions are kept intentionally thin. Each method just delegates to the page object — no WebDriver code in here. This keeps things easy to maintain — if the test logic changes you only update the page object, not the step def."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/pages/HomePage.java</code>, then briefly show <code>GuidePage.java</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"This is where the actual Selenium interactions happen. All locators and actions are here in the page objects. The selectors for this site use CSS — things like <code>div.bg-blue-500</code> for the announcement banner, which is a Tailwind class on the live site. I actually had to inspect the DOM to get these right because the site uses utility CSS classes rather than semantic IDs."</p>
+    <p style="margin-top:8px">"<code>BasePage</code> holds the shared setup — explicit waits, WebDriverWait, and a couple of helper methods that both page classes inherit."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/utils/DriverFactory.java</code> — point at the <code>ThreadLocal&lt;WebDriver&gt;</code> field</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"One thing worth calling out — the WebDriver is stored in a <code>ThreadLocal</code>. That's important for parallel execution which we'll see later. Each thread gets its own browser instance and they don't interfere with each other."</p>
+  </div>
+
+  <div class="card tip">
+    <div class="card-label">💡 Run this in terminal — show it live</div>
+    <pre>mvn test -Dcucumber.filter.tags="@smoke"</pre>
+    <p>A Chrome window should open. Once it finishes, open <code>target/cucumber-reports/cucumber.html</code> and show the report.</p>
+  </div>
+</div>
+
+<!-- SECTION 4 — API -->
+<div class="page" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">
+      <h2>API Automation — Rest Assured + Cucumber BDD</h2>
+      <div class="timing">⏱ ~7 min | Show: feature file → step defs → PostsApiTest → run → report</div>
+    </div>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"For API automation I used Rest Assured. Now there are actually two layers here — a direct TestNG test class for the core assertions, and on top of that a Cucumber feature file that wraps the same operations so they show up properly in the unified Cucumber report. Let me show both."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/resources/features/api_posts.feature</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"This is the API feature file — tagged with <code>@api</code>. Same Cucumber constructs as the UI file:"</p>
+    <ul>
+      <li><strong>Background</strong> — configures the Rest Assured base URI once before each scenario.</li>
+      <li><strong>Two regular Scenarios</strong> — one for GET all posts and one for GET single post including the 404 case.</li>
+      <li><strong>Scenario Outline</strong> — for the POST operation. Three rows in the Examples table, each with a different userId, title and body. So the POST test runs three times with different payloads.</li>
+      <li><strong>Scenario for PUT and DELETE</strong> — tagged <code>@regression</code> since they're write operations.</li>
+    </ul>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/stepdefs/ApiPostsSteps.java</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"The step definitions here use Rest Assured directly. One important detail — instead of setting <code>RestAssured.baseURI</code> which is a static global field, I'm building a <code>RequestSpecification</code> object in the Background step and using that for every request. This is critical for parallel safety — more on that in the next section."</p>
+    <p style="margin-top:8px">"Cucumber creates a fresh instance of this class for each scenario, so the <code>response</code> instance variable is naturally isolated. No <code>ThreadLocal</code> needed here."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/api/tests/PostsApiTest.java</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"This is the direct TestNG class with 5 tests, one per HTTP method. Let me walk through them quickly:"</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Walk through each method</div>
+    <ol>
+      <li><strong>getAllPosts</strong> — "Checks 200 status, exactly 100 items in the array, correct Content-Type header, and the whole reponse finishes within 3 seconds."</li>
+      <li><strong>getSinglePost + 404</strong> — "Two things in one test — a valid ID returns 200 with the right fields and also validates against a JSON schema file. Then a non-existant ID should give us a 404."</li>
+      <li><strong>createPost (data-driven)</strong> — "This one reads rows from the CSV file using <code>@DataProvider</code>. The test runs once per row — 4 rows in the CSV means 4 POST requests. Each one checks the reponse echoes back what we sent."</li>
+      <li><strong>updatePost</strong> — "Sends a full PUT with all fields and verifies the response reflects the new values."</li>
+      <li><strong>deletePost</strong> — "DELETE on post 1, confirms 200 back."</li>
+    </ol>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/resources/testdata/posts_data.csv</code> and <code>post_schema.json</code> briefly so viewers can see the external data.</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/api/tests/BaseApiTest.java</code> — point at the <code>ThreadLocal&lt;RequestSpecification&gt;</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"<code>BaseApiTest</code> is the parent class. I moved the base URI configuration into a <code>ThreadLocal RequestSpecification</code> here as well — so even when the TestNG tests run in parallel, each thread builds its own spec and there's no race condition on that static field."</p>
+  </div>
+
+  <div class="card tip">
+    <div class="card-label">💡 Run in terminal</div>
+    <pre>mvn test -Dtest=PostsApiTest</pre>
+    <p>Point out the request/response logs printing to console. Once done, open <code>target/cucumber-reports/cucumber.html</code> and show the API scenarios appearing there too.</p>
+  </div>
+</div>
+
+<!-- SECTION 5 — PARALLEL -->
+<div class="page" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">
+      <h2>Parallel Execution</h2>
+      <div class="timing">⏱ ~5 min | Show: testng.xml → WebUiTestRunner → DriverFactory → run</div>
+    </div>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"Alright so one of the things I really wanted to demonstrate is parallel execution — running tests concurrently to cut down total execution time. There are actually two levels of parallelism set up here."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>testng.xml</code></p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"The first level is <strong>suite-level parallelism</strong>. See this attribute — <code>parallel="tests"</code> with <code>thread-count="2"</code>. This means the two <code>&lt;test&gt;</code> blocks in here run at the same time in seperate threads. So the <code>PostsApiTest</code> class and the Cucumber runner both start together — the API tests don't have to wait for the browser tests to finish and vice versa."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/runners/WebUiTestRunner.java</code> — point at the overridden <code>scenarios()</code> method</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"The second level is <strong>scenario-level parallelism</strong> inside the Cucumber runner. <code>AbstractTestNGCucumberTests</code> — which is the parent class — feeds each Cucumber scenario as a row in a TestNG <code>@DataProvider</code>. By overriding that method and adding <code>parallel = true</code>, we're telling TestNG to dispatch those rows to multiple threads simultaneously. The <code>thread-count="4"</code> on the Cucumber test block in <code>testng.xml</code> controls how many scenarios can run at once."</p>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>src/test/java/com/sdet/utils/DriverFactory.java</code> again — highlight the <code>ThreadLocal&lt;WebDriver&gt;</code> and the <code>quitDriver()</code> call</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"For this to work safely the WebDriver can't be shared. The <code>ThreadLocal</code> here ensures each thread gets its own independant browser instance. So if scenario A is clicking around on the Guide page and scenario B is on the home page at the same time, they're in completely different Chrome windows with no shared state between them."</p>
+    <p style="margin-top:8px">"Same logic applies on the API side — we're not touching <code>RestAssured.baseURI</code> anywhere. Every request uses its own <code>RequestSpecification</code> object, so there's nothing shared between threads there either."</p>
+  </div>
+
+  <div class="card tip">
+    <div class="card-label">💡 Run in terminal — watch threads start together</div>
+    <pre>mvn test</pre>
+    <p>You should see multiple Chrome windows open at the same time — that's the parallel scenarios kicking in. The console will show interleaved output from different scenarios running concurrently. Total time should be noticeably shorter than running them one by one.</p>
+  </div>
+</div>
+
+<!-- SECTION 6 — CICD -->
+<div class="page" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">
+      <h2>CI/CD — GitHub Actions</h2>
+      <div class="timing">⏱ ~4 min | Show: workflow file → GitHub Actions tab</div>
+    </div>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Open <code>.github/workflows/ci.yml</code> in the editor.</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Say</div>
+    <p>"Last thing is the CI pipeline. Every push or pull request to main triggers this automaticaly. Let me walk through what it does:"</p>
+    <ul>
+      <li><strong>Runner</strong> — spins up a fresh Ubuntu machine. Java 11 is set up and Maven dependancies are cached so it's not downloading the internet every run.</li>
+      <li><strong>API tests first</strong> — runs <code>PostsApiTest</code> separately. No browser needed so it's quick and gives fast feedback if any API contract breaks.</li>
+      <li><strong>UI tests headless</strong> — runs the full Cucumber suite in headless Chrome since there's no display on the CI runner. The <code>-Dheadless=true</code> flag switches the mode — locally the browser is visible by default.</li>
+      <li><strong>Parallel on CI too</strong> — the same <code>testng.xml</code> config applies on CI, so the parallel execution benefits carry over there as well.</li>
+      <li><strong>Reports</strong> — the Cucumber HTML report gets published as a workflow artifact. You can download it straight from the Actions tab and open it locally to see the full results.</li>
+    </ul>
+  </div>
+
+  <div class="card screen">
+    <div class="card-label">🖥 Show on Screen</div>
+    <p>Switch to the browser → open GitHub repo → click the <strong>Actions</strong> tab → click the latest run → show the job logs and the Artifacts section at the bottom of the run page.</p>
+  </div>
+
+  <div class="card say">
+    <div class="card-label">🎙 Closing</div>
+    <p>"So every time code gets pushed, the pipeline runs, both the API and UI tests execute in parallel, and you get the report right there as a downloadable artifact. If something breaks the build goes red and you can drill in to exactly which scenario failed and why."</p>
+    <p style="margin-top:10px">"That's the full project — Selenium and Cucumber for UI, Rest Assured with Cucumber BDD for API, paralel execution at both the suite level and the scenario level, and a CI/CD pipeline that ties it all together. Everything's in the repo. Thanks for watching!"</p>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="page" style="page-break-after: avoid;">
+  <div class="section-header">
+    <div class="section-num" style="background:#555">✓</div>
+    <div class="section-title">
+      <h2>Before You Start Recording</h2>
+      <div class="timing">Quick checklist — run through this before hitting record</div>
+    </div>
+  </div>
+  <ul class="checklist">
+    <li>Project open in IDE with all folders expanded in the sidebar</li>
+    <li>GitHub repo open in browser on the Actions tab</li>
+    <li>Terminal open and sitting at the project root directory</li>
+    <li>Run <code>mvn test -Dcucumber.filter.tags="@smoke"</code> once beforehand so Maven cache is warm</li>
+    <li>Do Not Disturb mode on — no notification popups during recording</li>
+    <li>Mic tested and working</li>
+    <li>Screen resolution at 1920x1080 or scaled for readability</li>
+  </ul>
+</div>
+
+</body>
+</html>

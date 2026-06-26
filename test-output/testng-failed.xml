@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="1" parallel="tests" name="Failed suite [SDET Assignment Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="1" parallel="tests" name="Web UI and API Automation Tests (Cucumber)(failed)">
+    <classes>
+      <class name="com.sdet.runners.WebUiTestRunner">
+        <methods>
+          <include name="setUpClass"/>
+          <include name="runScenario" invocation-numbers="0"/>
+          <include name="tearDownClass"/>
+        </methods>
+      </class> <!-- com.sdet.runners.WebUiTestRunner -->
+    </classes>
+  </test> <!-- Web UI and API Automation Tests (Cucumber)(failed) -->
+</suite> <!-- Failed suite [SDET Assignment Suite] -->
